@@ -9,6 +9,7 @@ import {
   MobileNavToggle,
   MobileNavMenu,
 } from "./ui/resizable-navbar";
+import { MenuVertical } from "./ui/menu-vertical";
 
 const navLinks = [
   { name: "Home", link: "/" },
@@ -68,20 +69,11 @@ export default function Navbar() {
             onClose={() => setIsMobileMenuOpen(false)}
             className="border border-white/10"
           >
-            {navLinks.map((item, idx) => (
-              <a
-                key={`mobile-link-${idx}`}
-                href={item.link}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsMobileMenuOpen(false);
-                  navigate(item.link);
-                }}
-                className={`relative text-lg font-medium px-4 py-2 ${location.pathname === item.link ? "text-coral" : "text-white"}`}
-              >
-                <span className="block">{item.name}</span>
-              </a>
-            ))}
+            <MenuVertical 
+              menuItems={navLinks} 
+              color="#FA6837" 
+              onItemClick={() => setIsMobileMenuOpen(false)} 
+            />
           </MobileNavMenu>
         </MobileNav>
       </ResizableNavbar>
