@@ -33,6 +33,56 @@ const testimonials = [
     name: 'David Kim',
     role: 'COO, Meridian Health',
   },
+  {
+    quote: 'The new website they designed is not only beautiful but incredibly fast. Conversions have doubled.',
+    name: 'Emily Zhang',
+    role: 'Product Manager, SwiftUI',
+  },
+  {
+    quote: "Their attention to detail and proactive communication make them the best agency we've ever worked with.",
+    name: 'Thomas Reed',
+    role: 'Founder, NextLevel',
+  },
+  {
+    quote: 'We saw a massive jump in our email open rates after they revamped our marketing strategy.',
+    name: 'Jessica Albie',
+    role: 'Marketing Director, Bloom',
+  },
+  {
+    quote: "Klyra World's team acts as a true extension of our own. We trust them completely with our brand.",
+    name: 'Ahmed Silva',
+    role: 'CEO, Oasis Tech',
+  },
+  {
+    quote: 'The ROI from their SEO efforts exceeded our expectations. Truly a data-driven agency.',
+    name: 'Laura Croft',
+    role: 'Head of Digital, Explorer Group',
+  },
+  {
+    quote: 'Their innovative approach to paid social advertising helped us scale into new markets effortlessly.',
+    name: 'Michael Chang',
+    role: 'VP Sales, Global Reach',
+  },
+  {
+    quote: 'Absolutely outstanding web development services. The user experience is flawless.',
+    name: 'Olivia Martinez',
+    role: 'Operations Director, Streamline',
+  },
+  {
+    quote: 'They took the time to understand our complex industry and translated it into compelling content.',
+    name: 'Robert Vance',
+    role: 'CMO, Industrial Dynamics',
+  },
+  {
+    quote: 'Since partnering with Klyra World, our brand visibility has skyrocketed across all channels.',
+    name: 'Sophia Lee',
+    role: 'Brand Manager, Aura',
+  },
+  {
+    quote: 'An incredibly talented group of professionals who consistently deliver high-quality work on time.',
+    name: 'Daniel Foster',
+    role: 'CTO, Nexus Systems',
+  },
 ];
 
 export default function Testimonials() {
@@ -40,10 +90,20 @@ export default function Testimonials() {
     const layoutConfig = [
       { rotation: -3 },   // Sarah
       { rotation: 1 },    // Marcus
-      { rotation: 4 },  // Priya
+      { rotation: 4 },    // Priya
       { rotation: -4 },   // James
       { rotation: -1 },   // Amara
-      { rotation: 3 },  // David
+      { rotation: 3 },    // David
+      { rotation: 2 },    // Emily
+      { rotation: -2 },   // Thomas
+      { rotation: 5 },    // Jessica
+      { rotation: -5 },   // Ahmed
+      { rotation: 1 },    // Laura
+      { rotation: -3 },   // Michael
+      { rotation: 4 },    // Olivia
+      { rotation: -1 },   // Robert
+      { rotation: 2 },    // Sophia
+      { rotation: -4 },   // Daniel
     ];
     
     const config = layoutConfig[index] || { rotation: 0 };
@@ -72,7 +132,7 @@ export default function Testimonials() {
   });
 
   return (
-    <section id="testimonials" className="py-32 px-6 bg-purple-dark relative overflow-hidden min-h-[600px] flex flex-col items-center justify-center">
+    <section id="testimonials" className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 bg-purple-dark relative overflow-hidden min-h-[450px] md:min-h-[600px] flex flex-col items-center justify-center">
       <div className="max-w-7xl mx-auto w-full flex flex-col items-center relative z-10">
         
         {/* Header */}
@@ -99,10 +159,10 @@ export default function Testimonials() {
           />
         </div>
 
-        <div className="block md:hidden w-full max-w-[320px] mx-auto border border-coral/40 rounded-2xl bg-purple-dark shadow-xl overflow-hidden">
+        <div className="block md:hidden w-full max-w-[280px] sm:max-w-[320px] mx-auto border border-coral/40 rounded-2xl bg-purple-dark shadow-xl overflow-hidden">
           <Carousel
             items={testimonials}
-            baseWidth={320}
+            baseWidth={280}
             autoplay={true}
             autoplayDelay={4000}
             pauseOnHover={true}

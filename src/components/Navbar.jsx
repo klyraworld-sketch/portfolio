@@ -9,13 +9,13 @@ import {
   MobileNavToggle,
   MobileNavMenu,
 } from "./ui/resizable-navbar";
-import { MenuVertical } from "./ui/menu-vertical";
+import { StaggeredMenu } from "./ui/StaggeredMenu";
 
 const navLinks = [
   { name: "Home", link: "/" },
   { name: "About", link: "/about" },
   { name: "Services", link: "/services" },
-  { name: "Case Studies", link: "/case-studies" },
+  { name: "Work", link: "/work" },
   { name: "Contact", link: "/contact" },
 ];
 
@@ -41,42 +41,38 @@ export default function Navbar() {
   );
 
   return (
-    <div className="fixed top-0 left-0 w-full z-[100] pointer-events-none">
-      <ResizableNavbar className="top-[10px] pointer-events-auto">
-        {/* Desktop Navigation */}
-        <NavBody>
-          <CustomLogo />
-          <NavItems
-            items={navLinks}
-            onItemClick={(e) => {
-              // Let standard href navigation happen for now
-            }}
-          />
-        </NavBody>
-
-        {/* Mobile Navigation */}
-        <MobileNav>
-          <MobileNavHeader>
+    <>
+      <div className="fixed top-4 inset-x-0 max-w-7xl mx-auto z-[9990] hidden md:block">
+        <ResizableNavbar className="top-[10px] pointer-events-auto">
+          {/* Desktop Navigation */}
+          <NavBody>
             <CustomLogo />
-            <MobileNavToggle
-              isOpen={isMobileMenuOpen}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            <NavItems
+              items={navLinks}
+              onItemClick={(e) => {
+                const href = e.currentTarget.getAttribute("href");
+                if (href?.startsWith("#")) {
+                  e.preventDefault();
+                  document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
             />
-          </MobileNavHeader>
+          </NavBody>
+        </ResizableNavbar>
+      </div>
 
-          <MobileNavMenu
-            isOpen={isMobileMenuOpen}
-            onClose={() => setIsMobileMenuOpen(false)}
-            className="border border-white/10"
-          >
-            <MenuVertical 
-              menuItems={navLinks} 
-              color="#FA6837" 
-              onItemClick={() => setIsMobileMenuOpen(false)} 
-            />
-          </MobileNavMenu>
-        </MobileNav>
-      </ResizableNavbar>
-    </div>
+      {/* Mobile Navigation - Visible only on mobile screens */}
+      <div className="block md:hidden">
+        <StaggeredMenu
+          items={navLinks.map(n => ({ label: n.name, link: n.link }))}
+          displaySocials={false}
+          position="right"
+          isFixed={true}
+          logoUrl="/Klyra_World.jpeg"
+          colors={["#5b3fa0", "#3d2b7a", "#2d1b69"]}
+          accentColor="#ff6b6b"
+        />
+      </div>
+    </>
   );
 }

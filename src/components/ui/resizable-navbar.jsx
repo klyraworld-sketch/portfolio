@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "../../lib/utils";
 import { IconMenu2, IconX } from "@tabler/icons-react";
+import { MenuToggleIcon } from "./menu-toggle-icon";
 import {
   motion,
   AnimatePresence,
@@ -59,7 +60,7 @@ export const NavBody = ({ children, className, visible }) => {
         minWidth: "fit-content",
       }}
       className={cn(
-        "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-xl bg-transparent px-4 py-2 lg:flex",
+        "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-xl bg-transparent px-4 py-2 md:flex",
         visible && "bg-[#1A0E3E]/90 border border-white/10",
         className,
       )}
@@ -76,7 +77,7 @@ export const NavItems = ({ items, className, onItemClick }) => {
     <motion.div
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-white/70 transition duration-200 lg:flex lg:space-x-2",
+        "hidden flex-1 flex-row items-center justify-end space-x-2 text-sm font-medium text-white/70 transition duration-200 md:flex md:space-x-2",
         className,
       )}
     >
@@ -119,7 +120,7 @@ export const MobileNav = ({ children, className, visible }) => {
         damping: 50,
       }}
       className={cn(
-        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 lg:hidden",
+        "relative z-50 mx-auto flex w-full max-w-[calc(100vw-2rem)] flex-col items-center justify-between bg-transparent px-0 py-2 md:hidden",
         visible && "bg-[#1A0E3E]/90 border border-white/10",
         className,
       )}
@@ -163,10 +164,12 @@ export const MobileNavMenu = ({ children, className, isOpen, onClose }) => {
 };
 
 export const MobileNavToggle = ({ isOpen, onClick }) => {
-  return isOpen ? (
-    <IconX className="text-white cursor-pointer" onClick={onClick} />
-  ) : (
-    <IconMenu2 className="text-white cursor-pointer" onClick={onClick} />
+  return (
+    <MenuToggleIcon 
+      open={isOpen} 
+      onClick={onClick} 
+      className="text-white cursor-pointer h-8 w-8" 
+    />
   );
 };
 

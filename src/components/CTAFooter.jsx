@@ -65,7 +65,7 @@ const CTAFooter = () => {
             Get Started
           </Link>
           <Link
-            to="/case-studies"
+            to="/work"
             className="border border-white/30 text-white rounded-full px-8 py-4 font-semibold font-body hover:bg-white hover:text-purple-deep transition-all duration-300 inline-block"
           >
             View Our Work

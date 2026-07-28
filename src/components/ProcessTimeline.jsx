@@ -53,7 +53,7 @@ export default function ProcessTimeline({ bgClass = "bg-purple-dark" }) {
   }, []);
 
   return (
-    <section className={`h-screen py-6 px-4 sm:px-6 max-w-[100vw] mx-auto overflow-hidden ${bgClass} flex flex-col justify-center`}>
+    <section className={`py-20 lg:h-screen px-4 sm:px-6 max-w-[100vw] mx-auto overflow-hidden ${bgClass} flex flex-col justify-center`}>
       <p
         ref={addRevealRef}
         className="text-center text-[0.7rem] font-semibold tracking-[1.5px] uppercase text-coral mb-2 sv-reveal"

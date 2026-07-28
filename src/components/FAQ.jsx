@@ -48,13 +48,9 @@ export default function FAQ() {
             const isOpen = openIndex === index;
             const isEven = index % 2 === 0;
             
-            // Alternating colors for active state
-            let activeClass = '';
-            if (isOpen) {
-              activeClass = isEven ? 'bg-coral text-white border-transparent shadow-lg' : 'bg-purple-mid text-white border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.1)]';
-            } else {
-              activeClass = 'bg-off-white text-purple-deep border border-purple-deep/5';
-            }
+            let activeClass = isOpen 
+              ? 'bg-coral text-white border-transparent shadow-lg' 
+              : 'bg-purple-mid text-white border border-white/10';
 
             return (
               <div 
@@ -68,7 +64,7 @@ export default function FAQ() {
                   <span className="text-lg font-heading font-semibold pr-8">
                     {faq.q}
                   </span>
-                  <div className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform duration-300 ${isOpen ? 'rotate-180 border-white text-white' : 'border-purple-deep/20 text-purple-deep/50'}`}>
+                  <div className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-transform duration-300 ${isOpen ? 'rotate-180 border-white text-white' : 'border-white/30 text-white/70'}`}>
                     <span className="text-xl leading-none relative top-[-1px]">{isOpen ? '−' : '+'}</span>
                   </div>
                 </button>

@@ -22,7 +22,7 @@ const childVariants = {
 
 const PageHero = ({ title, subtitle, badge }) => {
   return (
-    <section className="py-32 pt-40 bg-purple-dark relative overflow-hidden">
+    <section className="pb-8 pt-24 md:py-32 md:pt-40 bg-purple-dark relative overflow-hidden">
       {/* Radial gradient overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(61,43,122,0.5)_0%,_transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,107,107,0.08)_0%,_transparent_50%)]" />
@@ -52,7 +52,7 @@ const PageHero = ({ title, subtitle, badge }) => {
         )}
 
         <motion.h1
-          className="text-4xl lg:text-6xl font-heading font-bold text-white leading-tight"
+          className="text-3xl sm:text-4xl lg:text-6xl font-heading font-bold text-white leading-tight"
           variants={childVariants}
         >
           {title}

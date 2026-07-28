@@ -42,6 +42,22 @@ const Folder = ({ color = '#5227FF', size = 1, items = [], className = '' }) => 
     }
   }, [isInView]);
 
+  // Auto-cycle active paper on mobile and tablet every 2 seconds
+  useEffect(() => {
+    let interval;
+    const isMobileOrTablet = window.matchMedia('(max-width: 1024px)').matches;
+    
+    if (open && isMobileOrTablet) {
+      interval = setInterval(() => {
+        setActivePaper(prev => (prev + 1) % maxItems);
+      }, 5000);
+    }
+    
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [open, maxItems]);
+
   const folderBackColor = darkenColor(color, 0.08);
   const paper1 = darkenColor('#ffffff', 0.1);
   const paper2 = darkenColor('#ffffff', 0.05);
@@ -79,10 +95,10 @@ const Folder = ({ color = '#5227FF', size = 1, items = [], className = '' }) => 
   };
 
   const folderClassName = `folder ${open ? 'open' : ''}`.trim();
-  const scaleStyle = { transform: `scale(${size})` };
+  const scaleStyle = { '--base-scale': size };
 
   return (
-    <div style={scaleStyle} className={className} ref={containerRef}>
+    <div style={scaleStyle} className={`folder-container ${className}`} ref={containerRef}>
       <div
         className={folderClassName}
         style={folderStyle}

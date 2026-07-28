@@ -17,7 +17,7 @@ export const MenuVertical = ({
     <div className="flex w-full flex-col gap-4 px-10">
       {menuItems.map((item, index) => (
         <motion.div
-          key={`${item.link}-${index}`}
+          key={`${item.href}-${index}`}
           className="group/nav flex items-center gap-2 cursor-pointer text-white"
           initial="initial"
           whileHover="hover"
@@ -35,7 +35,7 @@ export const MenuVertical = ({
           </motion.div>
 
           <MotionLink
-            to={item.link}
+            to={item.href}
             onClick={onItemClick}
             variants={{
               initial: { x: -30, color: "inherit" },
@@ -44,7 +44,7 @@ export const MenuVertical = ({
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="font-semibold text-3xl no-underline"
           >
-            {item.name}
+            {item.label}
           </MotionLink>
         </motion.div>
       ))}

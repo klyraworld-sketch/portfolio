@@ -17,7 +17,7 @@ export default function CaseStudiesPage() {
       <PageHero
         title="Our Work"
         subtitle="Explore real examples of how our digital strategies have driven measurable growth and success for businesses across industries."
-        badge="Case Studies"
+        badge="Work"
       />
       <CaseStudyCards />
       <CaseStudies />

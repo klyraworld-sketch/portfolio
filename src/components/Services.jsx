@@ -346,7 +346,7 @@ export default function Services({ preview = false, bgClass = "bg-purple-dark" }
   return (
     <motion.section
       id="services"
-      className={`py-24 px-6 ${bgClass}`}
+      className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 ${bgClass}`}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
@@ -370,7 +370,7 @@ export default function Services({ preview = false, bgClass = "bg-purple-dark" }
         </div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mt-10 sm:mt-16 max-w-5xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -392,7 +392,7 @@ export default function Services({ preview = false, bgClass = "bg-purple-dark" }
               <Link
                 to="/services"
                 key={index}
-                className="block group h-[320px]"
+                className="block group min-h-[280px] h-auto"
               >
                 <motion.div
                   variants={cardVariants}
@@ -402,14 +402,14 @@ export default function Services({ preview = false, bgClass = "bg-purple-dark" }
                   <PixelTransition
                     firstContent={
                       <div
-                        className={`${service.cardClass} rounded-3xl p-8 w-full h-full flex flex-col justify-between`}
+                        className={`${service.cardClass} rounded-3xl p-6 sm:p-8 w-full h-full flex flex-col justify-between`}
                       >
                         <div>
                           <div className={service.textClass}>
                             {service.icon}
                           </div>
                           <h3
-                            className={`text-2xl font-heading font-bold mt-6 ${service.textClass}`}
+                            className={`text-3xl font-heading font-bold mt-6 ${service.textClass}`}
                           >
                             {service.title}
                           </h3>
@@ -418,16 +418,16 @@ export default function Services({ preview = false, bgClass = "bg-purple-dark" }
                     }
                     secondContent={
                       <div
-                        className={`${service.cardClass} rounded-3xl p-8 w-full h-full flex flex-col justify-between`}
+                        className={`${service.cardClass} rounded-3xl p-6 sm:p-8 w-full h-full flex flex-col justify-between`}
                       >
                         <div>
                           <h3
-                            className={`text-xl font-heading font-bold ${service.textClass}`}
+                            className={`text-2xl font-heading font-bold ${service.textClass}`}
                           >
                             {service.title}
                           </h3>
                           <p
-                            className={`mt-4 text-sm opacity-90 leading-relaxed ${service.textClass}`}
+                            className={`mt-4 text-base opacity-90 leading-relaxed ${service.textClass}`}
                           >
                             {service.desc}
                           </p>

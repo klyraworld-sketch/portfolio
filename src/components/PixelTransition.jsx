@@ -19,6 +19,11 @@ function PixelTransition({
   const delayedCallRef = useRef(null);
 
   const [isActive, setIsActive] = useState(false);
+  const isActiveRef = useRef(false);
+
+  useEffect(() => {
+    isActiveRef.current = isActive;
+  }, [isActive]);
 
   const isTouchDevice =
     'ontouchstart' in window || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
@@ -90,17 +95,54 @@ function PixelTransition({
     });
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024 && isActiveRef.current && !once) {
+        animatePixels(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [once]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Check if we are on mobile/tablet (less than 1024px)
+    const checkScroll = () => {
+      if (window.innerWidth >= 1024) return false;
+      return true;
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!checkScroll()) return;
+        
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!isActiveRef.current) animatePixels(true);
+          } else {
+            if (isActiveRef.current && !once) animatePixels(false);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [once]);
+
   const handleEnter = () => {
     if (!isActive) animatePixels(true);
   };
   const handleLeave = () => {
     if (isActive && !once) animatePixels(false);
   };
-  const handleClick = (e) => {
-    if (!isActive) {
-      e.preventDefault();
-      animatePixels(true);
-    }
+  const handleClick = () => {
+    if (!isActive) animatePixels(true);
+    else if (isActive && !once) animatePixels(false);
   };
 
   return (
@@ -108,11 +150,11 @@ function PixelTransition({
       ref={containerRef}
       className={`pixelated-image-card ${className}`}
       style={style}
-      onMouseEnter={!isTouchDevice ? handleEnter : undefined}
-      onMouseLeave={!isTouchDevice ? handleLeave : undefined}
-      onClick={isTouchDevice ? handleClick : undefined}
-      onFocus={!isTouchDevice ? handleEnter : undefined}
-      onBlur={!isTouchDevice ? handleLeave : undefined}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onClick={handleClick}
+      onFocus={handleEnter}
+      onBlur={handleLeave}
       tabIndex={0}
     >
       <div style={{ paddingTop: aspectRatio }} />

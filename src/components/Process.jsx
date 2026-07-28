@@ -53,7 +53,7 @@ export default function Process({ bgClass = "bg-purple-dark" }) {
     <section
       ref={sectionRef}
       id="process"
-      className={`py-24 px-6 ${bgClass} overflow-hidden`}
+      className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 ${bgClass} overflow-hidden`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -169,7 +169,7 @@ export default function Process({ bgClass = "bg-purple-dark" }) {
           {/* === MOBILE: Vertical Layout === */}
           <div className="md:hidden space-y-4">
             {/* Vertical line */}
-            <div className="absolute left-[28px] top-0 bottom-0 w-[2px] bg-white/10 z-0" />
+            <div className="absolute left-[21px] top-0 bottom-0 w-[2px] bg-white/10 z-0" />
 
             {PROCESS_STEPS.map((step, i) => {
               const isActive = activeStep === i;
@@ -192,7 +192,7 @@ export default function Process({ bgClass = "bg-purple-dark" }) {
 
                   {/* Card */}
                   <div
-                    className={`flex-1 p-5 rounded-2xl border transition-all duration-300 ${
+                    className={`flex-1 p-4 sm:p-5 rounded-2xl border transition-all duration-300 ${
                       isActive
                         ? 'bg-purple-dark/80 border-coral/40 shadow-[0_8px_32px_rgba(255,107,107,0.1)]'
                         : 'bg-purple-dark/40 border-white/5'

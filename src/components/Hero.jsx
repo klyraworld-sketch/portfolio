@@ -17,7 +17,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center bg-purple-dark relative overflow-hidden"
+      className="min-h-screen min-h-[100dvh] flex items-center bg-purple-dark relative overflow-hidden"
     >
       <div className="absolute inset-0">
         <DotField
@@ -42,7 +42,7 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 lg:grid lg:grid-cols-2 gap-12 items-center w-full pointer-events-none">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-28 pb-12 sm:py-20 lg:py-24 lg:grid lg:grid-cols-2 gap-12 items-center w-full pointer-events-none">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -51,7 +51,7 @@ export default function Hero() {
         >
           <motion.h1
             variants={childVariants}
-            className="text-5xl lg:text-7xl font-heading font-bold text-white leading-tight"
+            className="text-3xl sm:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight"
           >
             Transforming Your Digital Presence Into{" "}
             <span className="text-coral">Real Growth</span>
@@ -65,17 +65,17 @@ export default function Hero() {
           </motion.p>
           <motion.div
             variants={childVariants}
-            className="flex flex-wrap gap-4 mt-8"
+            className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 w-full sm:w-auto"
           >
             <Link
               to="/contact"
-              className="bg-coral text-white rounded-full px-8 py-4 font-semibold hover:bg-coral-light hover:shadow-lg hover:shadow-coral/25 transition-all"
+              className="bg-coral text-white rounded-full px-6 py-3.5 sm:px-8 sm:py-4 text-center font-semibold hover:bg-coral-light hover:shadow-lg hover:shadow-coral/25 transition-all"
             >
               Book a Consultation
             </Link>
             <Link
-              to="/case-studies"
-              className="border border-white/30 text-white rounded-full px-8 py-4 hover:bg-white/10 transition-all"
+              to="/work"
+              className="border border-white/30 text-white rounded-full px-6 py-3.5 sm:px-8 sm:py-4 text-center hover:bg-white/10 transition-all"
             >
               Our Work →
             </Link>

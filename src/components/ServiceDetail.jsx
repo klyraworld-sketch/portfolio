@@ -366,7 +366,7 @@ export default function ServiceDetail() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
-              className={`flex flex-col lg:flex-row gap-12 lg:gap-24 items-center mb-32 last:mb-0 ${isEven ? "lg:flex-row-reverse" : ""}`}
+              className={`flex flex-col md:flex-row gap-12 lg:gap-24 items-center mb-32 last:mb-0 ${isEven ? "md:flex-row-reverse" : ""}`}
             >
               {/* Text Side */}
               <div className="flex-1">
@@ -411,7 +411,7 @@ export default function ServiceDetail() {
 
               {/* Visual Side */}
               <div className="flex-1 w-full">
-                <div className="bg-purple-mid rounded-3xl p-8 min-h-[300px] lg:min-h-[400px] flex items-center justify-center relative overflow-hidden group">
+                <div className="bg-purple-mid rounded-3xl p-8 min-h-[300px] md:min-h-[400px] lg:min-h-[450px] flex items-center justify-center relative overflow-hidden group">
                   {/* Decorative background elements */}
                   <div className="absolute top-10 left-10 w-24 h-24 bg-coral/10 rounded-full blur-xl group-hover:bg-coral/20 transition-all duration-500"></div>
                   <div className="absolute bottom-10 right-10 w-32 h-32 bg-purple-light/20 rounded-full blur-xl group-hover:scale-150 transition-all duration-700"></div>
@@ -424,25 +424,18 @@ export default function ServiceDetail() {
                   >
                     <Folder
                       color={isEven ? "#FF6B6B" : "#1A0E3E"}
-                      size={1.5}
+                      size={1}
+                      className="mt-16"
                       items={service.features
                         .slice(0, 3)
                         .map((feature, fIndex) => (
                           <div
                             key={fIndex}
-                            className="relative w-full h-full flex items-center justify-center"
+                            className="absolute inset-0 flex items-center justify-center p-3 text-center"
                           >
-                            <div
-                              className="absolute w-[300%] h-[300%] flex items-center justify-center text-center font-bold text-purple-deep"
-                              style={{
-                                transform: "scale(0.333)",
-                                transformOrigin: "center",
-                              }}
-                            >
-                              <span className="text-xl px-4 leading-tight">
-                                {feature}
-                              </span>
-                            </div>
+                            <span className="text-[11px] sm:text-xs font-bold text-purple-deep leading-snug">
+                              {feature}
+                            </span>
                           </div>
                         ))}
                     />

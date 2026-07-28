@@ -149,9 +149,9 @@ export default function PlatformIntegrations({ bgClass = "bg-purple-dark" }) {
       id="platform-integrations"
       className={`px-6 ${bgClass} overflow-hidden relative min-h-[900px] flex items-center font-body`}
     >
-      <div className="max-w-[1280px] mx-auto w-full relative z-10 flex flex-col lg:flex-row items-center justify-between pointer-events-none">
+      <div className="max-w-[1280px] mx-auto w-full relative z-10 flex flex-col md:flex-row items-center justify-between pointer-events-none">
         {/* Left Side: Agency Content */}
-        <div className="flex flex-col gap-6 max-w-[500px] relative z-20 w-full lg:w-1/2 pointer-events-auto">
+        <div className="flex flex-col gap-6 max-w-[500px] relative z-20 w-full md:w-1/2 pointer-events-auto">
           {/* Agency Pills */}
           <div className="flex flex-wrap gap-3">
             {["SEO", "PPC", "Content", "Social"].map((platform) => (
@@ -164,26 +164,26 @@ export default function PlatformIntegrations({ bgClass = "bg-purple-dark" }) {
             ))}
           </div>
 
-          <h2 className="text-5xl lg:text-[4rem] font-heading font-medium text-white leading-[1.1] tracking-tight mt-4">
+          <h2 className="text-4xl lg:text-[4rem] font-heading font-medium text-white leading-[1.1] tracking-tight mt-4">
             Accelerate your growth across all channels
           </h2>
 
-          <p className="text-gray-muted text-xl leading-relaxed mt-4 font-medium">
+          <p className="text-gray-muted text-lg lg:text-xl leading-relaxed mt-4 font-medium">
             Seamless data-driven strategies and creative campaigns tailored for
             your brand's unique audience.
           </p>
 
           <Link
-            to="/case-studies"
+            to="/work"
             className="bg-coral text-white rounded-xl px-8 py-4 font-semibold hover:bg-coral-light transition-all w-fit mt-6 inline-flex items-center gap-2 text-lg"
           >
-            View Case Studies
+            View Work
           </Link>
         </div>
 
         {/* Right Side: Phone Mockup - Now safely inside the flex layout to prevent overlap! */}
-        <div className="hidden lg:flex w-full lg:w-1/2 justify-end pointer-events-auto mt-12 lg:mt-0 relative z-20 pr-4 xl:pr-0 select-none">
-          <div className="w-[360px] h-[750px] rounded-[3.5rem] border-[10px] border-black shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/20 bg-black relative select-none">
+        <div className="hidden md:flex w-full md:w-1/2 justify-center md:justify-end pointer-events-auto mt-16 md:mt-0 relative z-20 pr-4 xl:pr-0 select-none">
+          <div className="w-[360px] h-[750px] md:scale-[0.85] lg:scale-100 md:origin-right rounded-[3.5rem] border-[10px] border-black shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/20 bg-black relative select-none">
             {/* Hardware Buttons */}
             <div className="absolute -left-[12px] top-[120px] w-[3px] h-[25px] bg-[#222] rounded-l-sm"></div>
             <div className="absolute -left-[12px] top-[170px] w-[3px] h-[50px] bg-[#222] rounded-l-sm"></div>

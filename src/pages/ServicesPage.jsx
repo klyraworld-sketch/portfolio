@@ -21,7 +21,6 @@ export default function ServicesPage() {
         badge="What We Do"
       />
       <ServiceMarquee />
-      {/* <Services bgClass="bg-purple-dark" /> */}
       <ServiceDetail />
       <ProcessTimeline bgClass="bg-purple-dark" />
     </motion.div>
